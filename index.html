@@ -44,6 +44,11 @@
         "postalCode": "753001",
         "addressCountry": "IN"
       },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 20.4628465,
+        "longitude": 85.8724203
+      },
       "areaServed": [
         { "@type": "City", "name": "Cuttack" },
         { "@type": "State", "name": "Odisha" }
@@ -873,6 +878,128 @@
             gap: 0.8rem;
         }
 
+        /* Customer Reviews Section */
+        .reviews-section {
+            padding: 3.5rem 2rem 1rem;
+            background: linear-gradient(180deg, #f9fafb 0%, #f5f8fb 100%);
+        }
+
+        .reviews-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .reviews-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #133047;
+            margin-bottom: 0.4rem;
+        }
+
+        .reviews-header p {
+            color: #3f5866;
+            font-size: 0.98rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .review-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.4rem;
+            box-shadow: 0 6px 22px rgba(19, 48, 71, 0.06);
+            border: 1px solid rgba(19, 48, 71, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .review-top {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .review-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .review-name {
+            font-weight: 700;
+            color: #133047;
+            font-size: 0.95rem;
+            line-height: 1.2;
+        }
+
+        .review-sub {
+            font-size: 0.78rem;
+            color: #5b6d7c;
+            margin-top: 2px;
+        }
+
+        .review-stars {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .review-time {
+            font-size: 0.78rem;
+            color: #6b7c8a;
+            margin-left: 0.45rem;
+        }
+
+        .review-text {
+            color: #2f4352;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .reviews-section {
+                padding: 2.5rem 1rem 0.5rem;
+            }
+            .reviews-header h2 {
+                font-size: 1.55rem;
+            }
+            .reviews-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 1rem;
+                padding-bottom: 0.75rem;
+                -webkit-overflow-scrolling: touch;
+            }
+            .review-card {
+                min-width: 82%;
+                scroll-snap-align: start;
+                flex-shrink: 0;
+            }
+        }
+
         /* Visit Store & Map Section */
         .location-section {
             padding: 3.5rem 2rem 4.5rem;
@@ -1596,6 +1723,122 @@
         </div>
     </div>
 
+    <!-- Real Google Maps Reviews -->
+    <section class="reviews-section" id="reviews">
+        <div class="reviews-inner">
+            <div class="reviews-header">
+                <h2>What Our Customers Say</h2>
+                <p>Verified 5-star reviews from customers in Cuttack on Google Maps</p>
+            </div>
+            <div class="reviews-grid">
+                <article class="review-card">
+                    <div class="review-top">
+                        <div class="review-avatar" style="background:#0f766e;">A</div>
+                        <div class="review-meta">
+                            <div class="review-name">Abhisek Senapati</div>
+                            <div class="review-sub">Local Guide &middot; 6 reviews</div>
+                        </div>
+                    </div>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span class="review-time">4 weeks ago</span>
+                    </div>
+                    <p class="review-text">Very quick service and good support throughout the CCTV installation. Everything was handled smoothly. Good experience!</p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-top">
+                        <div class="review-avatar" style="background:#7e22ce;">M</div>
+                        <div class="review-meta">
+                            <div class="review-name">Monalisha Patra</div>
+                            <div class="review-sub">Google Review</div>
+                        </div>
+                    </div>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span class="review-time">a month ago</span>
+                    </div>
+                    <p class="review-text">Excellent customer service. camera quality is very good. affordable pricing highly recommend</p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-top">
+                        <div class="review-avatar" style="background:#475569;">B</div>
+                        <div class="review-meta">
+                            <div class="review-name">Balaram Behera</div>
+                            <div class="review-sub">Google Review</div>
+                        </div>
+                    </div>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span class="review-time">3 months ago</span>
+                    </div>
+                    <p class="review-text">I have purchased solar camera 5mp for my farming area. Best solar camera and clarity was awesome, very good price thanks essa vision</p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-top">
+                        <div class="review-avatar" style="background:#065f46;">S</div>
+                        <div class="review-meta">
+                            <div class="review-name">Sipun Sahoo</div>
+                            <div class="review-sub">Google Review &middot; 2 photos</div>
+                        </div>
+                    </div>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span class="review-time">4 months ago</span>
+                    </div>
+                    <p class="review-text">I have contacted essa vision for CCTV, Sangram bhai visited our house he recommended this camera I have the camera clarity was awesome and essa vision service and installation very good highly recommended thank you owner</p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-top">
+                        <div class="review-avatar" style="background:#9333ea;">A</div>
+                        <div class="review-meta">
+                            <div class="review-name">Abhisek Pareek</div>
+                            <div class="review-sub">Google Review</div>
+                        </div>
+                    </div>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span class="review-time">5 months ago</span>
+                    </div>
+                    <p class="review-text">Very good service, Good behaviour, and quality products with an excellent price</p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-top">
+                        <div class="review-avatar" style="background:#1d4ed8;">A</div>
+                        <div class="review-meta">
+                            <div class="review-name">Asish Malla</div>
+                            <div class="review-sub">Google Review &middot; 7 reviews</div>
+                        </div>
+                    </div>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span class="review-time">6 months ago</span>
+                    </div>
+                    <p class="review-text">Great service I had ever experienced. If you want the exact security then this is the proper solution. Thank you for your best service, I can say the best service in locality.</p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-top">
+                        <div class="review-avatar" style="background:#b45309;">C</div>
+                        <div class="review-meta">
+                            <div class="review-name">cuttack meterhouse</div>
+                            <div class="review-sub">Local Guide &middot; 3 reviews</div>
+                        </div>
+                    </div>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span class="review-time">7 months ago</span>
+                    </div>
+                    <p class="review-text">I had a great experience with ESSA Vision CCTV in Bangali Sahi, Cuttack. Their team was professional, knowledgeable, and helped me choose the right CCTV system for my needs. The installation was completed on time, and the camera quality is excellent with clear video monitoring. Their customer support is also responsive and helpful whenever assistance is needed.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- Visit Our Store & Google Reviews -->
     <section class="location-section" id="location">
         <div class="location-card">
@@ -1627,7 +1870,7 @@
             <div class="location-map">
                 <iframe
                     title="ESSA VISION Location on Google Maps — Rajabagicha, Cuttack"
-                    src="https://maps.google.com/maps?q=ESSA%20VISION%2C%20Bangali%20Sahi%2C%20near%20Bagalamukhi%20Temple%2C%20Rajabagicha%2C%20Cuttack%2C%20Odisha%20753001&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    src="https://maps.google.com/maps?q=ESSA+VISION+Cuttack+Odisha&t=&z=16&ie=UTF8&iwloc=B&output=embed"
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
                     allowfullscreen>

@@ -354,8 +354,7 @@
             flex: 1;
             overflow: hidden;
             position: relative;
-            min-height: 600px;
-            /* Change from 520px to 600px */
+            min-height: 410px;
         }
 
         .service-slide {
@@ -376,7 +375,7 @@
         }
 
         .service-image-wrapper {
-            margin-bottom: 2.5rem;
+            margin-bottom: 0;
             display: flex;
             justify-content: center;
         }
@@ -526,8 +525,7 @@
         .service-content {
             text-align: center;
             padding: 0 2rem;
-            min-height: 180px;
-            /* Add this line - ensures consistent content height */
+            min-height: 0;
         }
 
         .service-title {
@@ -571,7 +569,7 @@
             display: flex;
             justify-content: center;
             gap: 0.8rem;
-            margin-top: 3rem;
+            margin-top: 1.25rem;
             position: relative;
             z-index: 1;
         }
@@ -1043,60 +1041,52 @@
                 font-size: 11px;
             }
 
-            @media (max-width: 768px) {
-                .service-swiper {
-                    min-height: 550px;
-                    /* Add responsive height */
-                }
-
-                .service-image {
-                    height: 300px;
-                    /* Smaller on mobile */
-                }
-
-                .service-nav {
-                    display: none;
-                }
+            .service-swiper {
+                min-height: 310px;
             }
 
-            @media (max-width: 480px) {
-                .content-section h1 {
-                    font-size: 1.5rem;
-                }
+            .service-image {
+                height: 300px;
+            }
+        }
 
-                .product-grid {
-                    grid-template-columns: 1fr;
-                }
+        @media (max-width: 480px) {
+            .content-section h1 {
+                font-size: 1.5rem;
+            }
 
-                .contact-grid {
-                    grid-template-columns: 1fr;
-                }
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
 
-                .contact-card {
-                    padding: 1.8rem;
-                }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
 
-                .contact-icon {
-                    font-size: 3rem;
-                }
+            .contact-card {
+                padding: 1.8rem;
+            }
 
-                .contact-value {
-                    font-size: 1rem;
-                }
+            .contact-icon {
+                font-size: 3rem;
+            }
 
-                footer {
-                    padding: 20px 12px;
-                }
+            .contact-value {
+                font-size: 1rem;
+            }
 
-                .footer-brand {
-                    font-size: 18px;
-                }
+            footer {
+                padding: 20px 12px;
+            }
 
-                .social-link {
-                    width: 30px;
-                    height: 30px;
-                    font-size: 12px;
-                }
+            .footer-brand {
+                font-size: 18px;
+            }
+
+            .social-link {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
             }
         }
     </style>

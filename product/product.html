@@ -10,6 +10,9 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://essa-vision.vercel.app/product/product.html">
     <link rel="icon" type="image/jpeg" href="/resources/logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ESSA VISION">
     <meta property="og:title" content="CCTV Cameras, GSM Alarms &amp; Security Sensors | ESSA VISION Cuttack">
@@ -33,7 +36,7 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             background-color: #faf8f3;
             color: #333;
         }
@@ -66,12 +69,23 @@
         .nav-brand {
             font-size: 15px;
             font-weight: 800;
-            color: #0f4b53;
+            color: #133047;
             background: #fffde3;
-            padding: 10px 18px;
+            padding: 8px 18px 8px 10px;
             border-radius: 999px;
-            min-width: 180px;
-            display: inline-block;
+            min-width: 170px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-brand img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid rgba(19, 48, 71, 0.12);
         }
 
         .nav-links {
@@ -85,7 +99,7 @@
         }
 
         .nav-links a {
-            color: #114b52;
+            color: #133047;
             text-decoration: none;
             font-size: 13px;
             font-weight: 800;
@@ -96,13 +110,13 @@
         }
 
         .nav-links a:hover {
-            background: rgba(16, 82, 88, 0.06);
+            background: rgba(19, 48, 71, 0.07);
             transform: translateY(-1px);
         }
 
         .nav-links a.active {
-            background: linear-gradient(90deg, rgba(74, 124, 140, 0.12), rgba(231, 76, 60, 0.04));
-            color: #114b52;
+            background: rgba(19, 48, 71, 0.1);
+            color: #133047;
         }
 
         .menu-toggle {
@@ -283,33 +297,50 @@
             padding: 10px;
         }
 
-        .wishlist-btn {
+        .stock-badge {
             position: absolute;
             top: 12px;
             right: 12px;
-            background-color: rgba(255, 255, 255, 0.95);
-            border: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            font-size: 20px;
-            cursor: pointer;
-            color: #999;
-            transition: all 0.3s ease;
+            background: #e6f4ec;
+            color: #166534;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.2px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        }
+
+        .filter-bar {
             display: flex;
-            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
             justify-content: center;
-            padding: 0;
+            margin: 16px auto 0;
+            max-width: 720px;
         }
 
-        .wishlist-btn:hover {
-            color: #e74c3c;
-            background-color: #fff;
-            transform: scale(1.1);
+        .filter-pill {
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(19, 48, 71, 0.16);
+            background: #ffffff;
+            color: #133047;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
 
-        .wishlist-btn.active {
-            color: #e74c3c;
+        .filter-pill:hover {
+            background: #eef3f7;
+        }
+
+        .filter-pill.active {
+            background: #133047;
+            color: #ffffff;
+            border-color: #133047;
         }
 
         .product-content {
@@ -754,7 +785,7 @@
     <!-- NAVBAR -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="nav-brand"><span>ESSA VISION</span></div>
+            <a href="../index.html" class="nav-brand"><img src="../resources/logo.jpg" alt="ESSA VISION logo"><span>ESSA VISION</span></a>
 
             <ul class="nav-links" id="navLinks">
                 <li><a href="../index.html">HOME</a></li>
@@ -775,8 +806,17 @@
     <!-- SEARCH -->
     <div class="search-container">
         <div class="search-wrapper">
-            <span class="search-icon">🔍</span>
-            <input type="text" class="search-box" id="searchInput" placeholder="Search products...">
+            <span class="search-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#133047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input type="text" class="search-box" id="searchInput" placeholder="Search cameras, alarms, sensors...">
+        </div>
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter products by category">
+            <button type="button" class="filter-pill active" data-category="all">All (20)</button>
+            <button type="button" class="filter-pill" data-category="cameras">Cameras</button>
+            <button type="button" class="filter-pill" data-category="alarms">Alarms &amp; Sirens</button>
+            <button type="button" class="filter-pill" data-category="sensors">Sensors</button>
+            <button type="button" class="filter-pill" data-category="accessories">Locks &amp; Power</button>
         </div>
     </div>
 
@@ -812,19 +852,25 @@
                 </p>
 
                 <div class="social-links">
-                    <a href="mailto:essavisioninfo@gmail.com" class="social-link" title="Email">📧</a>
-                    <a href="https://wa.me/message/ZMBMBZANXCVLJ1" class="social-link" title="WhatsApp">💬</a>
-                    <a href="https://www.facebook.com/profile.php?id=61582689723146&mibextid=ZbWKwL" class="social-link"
-                        title="Facebook">📘</a>
-                    <a href="https://www.instagram.com/essavisioninf?igsh=MWJzcmk4dXRibmxzdg==" class="social-link"
-                        title="Instagram">📷</a>
+                    <a href="mailto:essavisioninfo@gmail.com" class="social-link" title="Email" aria-label="Email">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </a>
+                    <a href="https://wa.me/message/ZMBMBZANXCVLJ1" class="social-link" title="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61582689723146&mibextid=ZbWKwL" class="social-link" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/essavisioninf?igsh=MWJzcmk4dXRibmxzdg==" class="social-link" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
                 </div>
             </div>
 
             <div class="footer-divider"></div>
 
             <div class="footer-bottom">
-                <p class="footer-copyright">&copy; 2025 ESSA VISION. All rights reserved.</p>
+                <p class="footer-copyright">&copy; 2027 ESSA VISION. All rights reserved.</p>
                 <div class="footer-links">
                     <a href="../privacy.html">Privacy</a>
                     <a href="../terms.html">Terms</a>
@@ -838,200 +884,200 @@
             {
                 id: 1,
                 name: 'GSM With Security Alarm System Full Kit',
-                category: 'security',
+                category: 'alarms',
                 description: 'Comprehensive GSM alarm system with sensors and remote control.',
-                price: '₹ 13,000.00',
-                originalPrice: '₹ 17,000.00',
+                price: '₹13,000',
+                originalPrice: '₹17,000',
                 rating: 5,
                 image: '../resources/product1.jpg'
             },
             {
                 id: 2,
-                name: ' Wireless Door/Window Sensor',
-                category: 'sensor',
+                name: 'Wireless Door/Window Sensor',
+                category: 'sensors',
                 description: 'Wireless door/window sensor for advanced security monitoring and automation.',
-                price: '₹ 1050.00',
-                originalPrice: '₹ 1300.00',
+                price: '₹1,050',
+                originalPrice: '₹1,300',
                 rating: 4,
                 image: '../resources/product2.jpg'
             },
             {
                 id: 3,
                 name: 'PIR Wireless Motion Sensor',
-                category: 'sensor',
+                category: 'sensors',
                 description: 'Reliable wireless PIR sensor for continuous security protection.',
-                price: '₹ 1550.00',
-                originalPrice: '₹ 1800.00',
+                price: '₹1,550',
+                originalPrice: '₹1,800',
                 rating: 4,
                 image: '../resources/product3.jpg'
             },
             {
                 id: 4,
                 name: 'Wireless Smoke Detector',
-                category: 'detector',
+                category: 'sensors',
                 description: 'Professional smoke detection system with advanced algorithms.',
-                price: '₹ 1550.00',
-                originalPrice: '₹ 1850.00',
+                price: '₹1,550',
+                originalPrice: '₹1,850',
                 rating: 5,
                 image: '../resources/product4.jpg'
             },
             {
                 id: 5,
                 name: 'SOS Button',
-                category: 'camera',
+                category: 'alarms',
                 description: 'Emergency SOS button for instant alerts and assistance.',
-                price: '₹ 700.00',
-                originalPrice: '₹ 900.00',
+                price: '₹700',
+                originalPrice: '₹900',
                 rating: 5,
                 image: '../resources/product5.jpg'
             },
             {
                 id: 6,
                 name: 'Wireless Panic Switch',
-                category: 'alarm',
+                category: 'alarms',
                 description: 'Compact wireless panic switch for emergency situations.',
-                price: '₹ 1250.00',
-                originalPrice: '₹ 1400.00',
+                price: '₹1,250',
+                originalPrice: '₹1,400',
                 rating: 4,
                 image: '../resources/product6.jpg'
             },
             {
                 id: 7,
                 name: 'Wireless Shutter Sensor',
-                category: 'sensor',
+                category: 'sensors',
                 description: 'Durable wireless shutter sensor for enhanced security.',
-                price: '₹ 1400.00',
-                originalPrice: '₹ 1600.00',
+                price: '₹1,400',
+                originalPrice: '₹1,600',
                 rating: 5,
                 image: '../resources/product7.jpg'
             },
             {
                 id: 8,
                 name: '400 DBM Loud Sounder',
-                category: 'camera',
+                category: 'alarms',
                 description: 'Powerful 400 DBM loud sounder for effective alarm signaling.',
-                price: '₹ 1600.00',
-                originalPrice: '₹ 1800.00',
+                price: '₹1,600',
+                originalPrice: '₹1,800',
                 rating: 5,
                 image: '../resources/product8.jpg'
             },
             {
                 id: 9,
                 name: 'Wireless Alarm Siren',
-                category: 'control',
+                category: 'alarms',
                 description: 'Wireless alarm siren for effective alert signaling.',
-                price: '₹ 1550.00',
-                originalPrice: '₹ 1800.00',
+                price: '₹1,550',
+                originalPrice: '₹1,800',
                 rating: 4,
                 image: '../resources/product9.jpg'
             },
             {
                 id: 10,
                 name: 'Beam Detector Sensor',
-                category: 'control',
+                category: 'sensors',
                 description: 'Advanced beam detection sensor for enhanced security.',
-                price: '₹ 2100.00',
-                originalPrice: '₹ 2400.00',
+                price: '₹2,100',
+                originalPrice: '₹2,400',
                 rating: 4,
                 image: '../resources/product10.jpg'
             },
             {
                 id: 11,
                 name: 'Gas Detector Sensor',
-                category: 'control',
+                category: 'sensors',
                 description: 'Advanced gas detection sensor for enhanced safety.',
-                price: '₹ 1600.00',
-                originalPrice: '₹ 1900.00',
+                price: '₹1,600',
+                originalPrice: '₹1,900',
                 rating: 4,
                 image: '../resources/product15.jpg'
             },
             {
                 id: 12,
                 name: 'Wireless Glass Break Sensor',
-                category: 'control',
+                category: 'sensors',
                 description: 'Advanced wireless glass break detection sensor for enhanced security.',
-                price: '₹ 1200.00',
-                originalPrice: '₹ 1500.00',
+                price: '₹1,200',
+                originalPrice: '₹1,500',
                 rating: 4,
                 image: '../resources/product16.jpg'
             },
             {
                 id: 13,
                 name: 'Wireless Vibration Sensor',
-                category: 'control',
+                category: 'sensors',
                 description: 'Advanced wireless vibration detection sensor for enhanced security.',
-                price: '₹ 1400.00',
-                originalPrice: '₹ 1700.00',
+                price: '₹1,400',
+                originalPrice: '₹1,700',
                 rating: 4,
                 image: '../resources/product17.jpg'
             },
             {
                 id: 14,
                 name: 'WIFI Shutter Sensor',
-                category: 'control',
+                category: 'sensors',
                 description: 'Advanced WIFI shutter sensor for enhanced security.',
-                price: '₹ 2500.00',
-                originalPrice: '₹ 2800.00',
+                price: '₹2,500',
+                originalPrice: '₹2,800',
                 rating: 4,
                 image: '../resources/product18.jpg'
             },
             {
                 id: 15,
                 name: 'WIFI Siren Sounder',
-                category: 'control',
+                category: 'alarms',
                 description: 'Advanced WIFI siren sounder for enhanced security.',
-                price: '₹ 2700.00',
-                originalPrice: '₹ 3000.00',
+                price: '₹2,700',
+                originalPrice: '₹3,000',
                 rating: 4,
                 image: '../resources/product19.jpg'
             },
             {
                 id: 16,
                 name: 'Smart Door Lock',
-                category: 'control',
+                category: 'accessories',
                 description: 'Smart door lock with advanced security features.',
-                price: '₹ 8300.00',
-                originalPrice: '₹ 8600.00',
+                price: '₹8,300',
+                originalPrice: '₹8,600',
                 rating: 4,
                 image: '../resources/product11.jpg'
             },
             {
                 id: 17,
                 name: 'Socket Spy Camera',
-                category: 'control',
+                category: 'cameras',
                 description: 'Discreet socket spy camera for covert surveillance.',
-                price: '₹ 3200.00',
-                originalPrice: '₹ 3500.00',
+                price: '₹3,200',
+                originalPrice: '₹3,500',
                 rating: 4,
                 image: '../resources/product12.jpg'
             },
             {
                 id: 18,
                 name: 'Micro Spy Camera',
-                category: 'control',
+                category: 'cameras',
                 description: 'Compact micro spy camera for discreet surveillance.',
-                price: '₹ 3600.00',
-                originalPrice: '₹ 4000.00',
+                price: '₹3,600',
+                originalPrice: '₹4,000',
                 rating: 4,
                 image: '../resources/product13.jpg'
             },
             {
                 id: 19,
-                name: '4G SIM Based Solar PTZ Camera(Outdoor)',
-                category: 'control',
+                name: '4G SIM Based Solar PTZ Camera (Outdoor)',
+                category: 'cameras',
                 description: 'Robust 4G SIM based solar PTZ camera for outdoor surveillance.',
-                price: '₹ 6500.00',
-                originalPrice: '₹ 7000.00',
+                price: '₹6,500',
+                originalPrice: '₹7,000',
                 rating: 4,
                 image: '../resources/product14.jpg'
             },
             {
                 id: 20,
                 name: '20/32 Lithium Battery',
-                category: 'control',
+                category: 'accessories',
                 description: 'High-capacity 20/32 lithium battery for long-lasting power supply.',
-                price: '₹ 200.00',
-                originalPrice: '₹ 240.00',
+                price: '₹200',
+                originalPrice: '₹240',
                 rating: 4,
                 image: '../resources/product20.jpg'
             }
@@ -1053,8 +1099,8 @@
             return `
                 <div class="product-card" data-product-id="${product.id}">
                     <div class="product-image-container">
-                        <img src="${product.image}" alt="${product.name}" class="product-image">
-                        <button class="wishlist-btn" onclick="toggleWishlist(event)">♡</button>
+                        <img src="${product.image}" alt="${product.name}" class="product-image" loading="lazy">
+                        <span class="stock-badge">In Stock</span>
                     </div>
                     <div class="product-content">
                         <h3 class="product-title">${product.name}</h3>
@@ -1073,13 +1119,18 @@
             `;
         }
 
+        let activeCategory = 'all';
+
         function filterProducts(searchTerm) {
             const term = searchTerm.toLowerCase().trim();
-            const filteredProducts = products.filter(product =>
-                product.name.toLowerCase().includes(term) ||
-                product.category.toLowerCase().includes(term) ||
-                product.description.toLowerCase().includes(term)
-            );
+            const filteredProducts = products.filter(product => {
+                const matchesCategory = activeCategory === 'all' || product.category === activeCategory;
+                const matchesTerm = !term ||
+                    product.name.toLowerCase().includes(term) ||
+                    product.category.toLowerCase().includes(term) ||
+                    product.description.toLowerCase().includes(term);
+                return matchesCategory && matchesTerm;
+            });
 
             productsGrid.innerHTML = '';
 
@@ -1093,12 +1144,14 @@
             }
         }
 
-        function toggleWishlist(event) {
-            event.stopPropagation();
-            const btn = event.target;
-            btn.classList.toggle('active');
-            btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
-        }
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                activeCategory = pill.dataset.category;
+                filterProducts(searchInput.value);
+            });
+        });
 
         searchInput.addEventListener('input', (e) => {
             filterProducts(e.target.value);

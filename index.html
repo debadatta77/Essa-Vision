@@ -10,6 +10,9 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://essa-vision.vercel.app/">
     <link rel="icon" type="image/jpeg" href="/resources/logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ESSA VISION">
     <meta property="og:title" content="ESSA VISION | CCTV Camera Shop &amp; Security Systems in Cuttack">
@@ -79,7 +82,7 @@
         }
 
         body {
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             background: linear-gradient(180deg, #f7f6f0 0%, #ffffff 100%);
@@ -105,11 +108,52 @@
 
         .logo {
             font-size: 1rem;
-            font-weight: 700;
+            font-weight: 800;
             color: #133047;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.4px;
             z-index: 1002;
             position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(19, 48, 71, 0.12);
+        }
+
+        .nav-links a.active {
+            opacity: 1;
+            color: #133047;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Subtle scroll-reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
         }
 
         .nav-links {
@@ -1103,7 +1147,7 @@
 <body>
 
     <nav>
-        <div class="logo">ESSA VISION</div>
+        <a href="#home" class="logo"><img src="./resources/logo.jpg" alt="ESSA VISION logo"><span>ESSA VISION</span></a>
 
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
             <span></span>
@@ -1112,7 +1156,7 @@
         </button>
 
         <ul class="nav-links" id="navLinks">
-            <li><a href="#home">HOME</a></li>
+            <li><a href="#home" class="active">HOME</a></li>
             <li><a href="./product/product.html">PRODUCT</a></li>
             <li><a href="./services/services.html">SERVICE</a></li>
             <li><a href="./about/about.html">CONTACT</a></li>
@@ -1342,7 +1386,7 @@
                 <div class="product-content">
                     <h3 class="product-title">GSM With Security Alarm System Full Kit</h3>
                     <p class="product-description">Comprehensive GSM alarm system with sensors and remote control.</p>
-                    <div class="product-price">₹ 13,000.00</div>
+                    <div class="product-price">₹13,000</div>
                 </div>
             </div>
 
@@ -1353,7 +1397,7 @@
                     <p class="product-description">Wireless door/window sensor for advanced security monitoring and
                         automation.
                     </p>
-                    <div class="product-price">₹ 1050.00 </div>
+                    <div class="product-price">₹1,050</div>
                 </div>
             </div>
 
@@ -1363,7 +1407,7 @@
                     <h3 class="product-title">PIR Wireless Motion Sensor</h3>
                     <p class="product-description">Reliable wireless PIR sensor for continuous security protection.
                     </p>
-                    <div class="product-price">₹ 1550.00 </div>
+                    <div class="product-price">₹1,550</div>
                 </div>
             </div>
 
@@ -1373,7 +1417,7 @@
                     <h3 class="product-title">Wireless Smoke Detector</h3>
                     <p class="product-description">Professional smoke detection system with advanced algorithms.
                     </p>
-                    <div class="product-price">₹ 1550.00 </div>
+                    <div class="product-price">₹1,550</div>
                 </div>
             </div>
         </div>
@@ -1392,19 +1436,25 @@
 
         <div class="contact-grid">
             <div class="contact-card">
-                <div class="contact-icon">📧</div>
+                <div class="contact-icon" aria-hidden="true">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#154a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
                 <div class="contact-label">Email</div>
                 <a href="mailto:essavisioninfo@gmail.com" class="contact-value">essavisioninfo@gmail.com</a>
             </div>
 
             <div class="contact-card">
-                <div class="contact-icon">📱</div>
+                <div class="contact-icon" aria-hidden="true">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#154a63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
                 <div class="contact-label">Phone</div>
                 <a href="tel:+917978092525" class="contact-value">+91 79780 92525</a>
             </div>
 
             <div class="contact-card">
-                <div class="contact-icon">💬</div>
+                <div class="contact-icon" aria-hidden="true">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1b8a4b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </div>
                 <div class="contact-label">WhatsApp</div>
                 <a href="https://wa.me/917978092525" class="contact-value" target="_blank" rel="noopener noreferrer">+91
                     79780 92525</a>
@@ -1432,19 +1482,25 @@
                 </p>
 
                 <div class="social-links">
-                    <a href="mailto:essavisioninfo@gmail.com" class="social-link" title="Email">📧</a>
-                    <a href="https://wa.me/message/ZMBMBZANXCVLJ1" class="social-link" title="WhatsApp">💬</a>
-                    <a href="https://www.facebook.com/profile.php?id=61582689723146&mibextid=ZbWKwL" class="social-link"
-                        title="Facebook">📘</a>
-                    <a href="https://www.instagram.com/essavisioninf?igsh=MWJzcmk4dXRibmxzdg==" class="social-link"
-                        title="Instagram">📷</a>
+                    <a href="mailto:essavisioninfo@gmail.com" class="social-link" title="Email" aria-label="Email">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </a>
+                    <a href="https://wa.me/message/ZMBMBZANXCVLJ1" class="social-link" title="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61582689723146&mibextid=ZbWKwL" class="social-link" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/essavisioninf?igsh=MWJzcmk4dXRibmxzdg==" class="social-link" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
                 </div>
             </div>
 
             <div class="footer-divider"></div>
 
             <div class="footer-bottom">
-                <p class="footer-copyright">&copy; 2025 ESSA VISION. All rights reserved.</p>
+                <p class="footer-copyright">&copy; 2027 ESSA VISION. All rights reserved.</p>
                 <div class="footer-links">
                     <a href="./privacy.html">Privacy</a>
                     <a href="./terms.html">Terms</a>
@@ -1649,6 +1705,23 @@
                     menuToggle.setAttribute('aria-expanded', 'false');
                 }
             });
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const targets = document.querySelectorAll('.service-section, .product-card, .contact-card');
+            if (!targets.length || !('IntersectionObserver' in window)) return;
+            targets.forEach((el) => el.classList.add('reveal'));
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            targets.forEach((el) => obs.observe(el));
         })();
     </script>
 </body>

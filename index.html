@@ -355,6 +355,14 @@
             overflow: hidden;
             position: relative;
             min-height: 410px;
+            touch-action: pan-y;
+            -webkit-user-select: none;
+            user-select: none;
+            cursor: grab;
+        }
+
+        .service-swiper:active {
+            cursor: grabbing;
         }
 
         .service-slide {
@@ -1455,13 +1463,19 @@
             let current = 0;
             let autoTimer = null;
             const AUTO_DELAY = 4500;
-            const SWIPE_THRESHOLD = 50;
-            let pointerDown = false;
+            const SWIPE_THRESHOLD = 40;
+            let isDragging = false;
+            let isHorizontalSwipe = null;
             let startX = 0;
-            let moved = 0;
+            let startY = 0;
+            let dx = 0;
 
             function update() {
-                slides.forEach((s, i) => s.classList.toggle('active', i === current));
+                slides.forEach((s, i) => {
+                    s.style.transition = '';
+                    s.style.transform = '';
+                    s.classList.toggle('active', i === current);
+                });
                 indicators.forEach((ind, i) => ind.classList.toggle('active', i === current));
             }
 
@@ -1491,6 +1505,7 @@
             // Auto-advance
             function startAuto() {
                 stopAuto();
+                if (document.hidden) return;
                 autoTimer = setInterval(() => {
                     current = (current + 1) % slides.length;
                     update();
@@ -1501,36 +1516,97 @@
             }
             function resetAuto() { stopAuto(); startAuto(); }
 
-            // Pause on hover/focus
-            wrapper.addEventListener('pointerenter', stopAuto);
-            wrapper.addEventListener('pointerleave', startAuto);
+            // Pause on hover ONLY for mouse (never kill autoplay on mobile touch)
+            wrapper.addEventListener('pointerenter', (e) => {
+                if (e.pointerType === 'mouse') stopAuto();
+            });
+            wrapper.addEventListener('pointerleave', (e) => {
+                if (e.pointerType === 'mouse') startAuto();
+            });
 
-            // Swipe handling (pointer events)
-            wrapper.addEventListener('pointerdown', (e) => {
-                pointerDown = true;
-                startX = e.clientX;
-                moved = 0;
-                wrapper.setPointerCapture && wrapper.setPointerCapture(e.pointerId);
+            // Shared drag helpers
+            function onDragStart(x, y) {
+                isDragging = true;
+                isHorizontalSwipe = null;
+                startX = x;
+                startY = y;
+                dx = 0;
                 stopAuto();
-            });
-            wrapper.addEventListener('pointermove', (e) => {
-                if (!pointerDown) return;
-                moved = e.clientX - startX;
-            });
-            wrapper.addEventListener('pointerup', (e) => {
-                if (!pointerDown) return;
-                pointerDown = false;
-                const dx = moved;
-                if (dx > SWIPE_THRESHOLD) {
+            }
+
+            function onDragMove(x, y, e) {
+                if (!isDragging) return;
+                const moveX = x - startX;
+                const moveY = y - startY;
+
+                if (isHorizontalSwipe === null && (Math.abs(moveX) > 6 || Math.abs(moveY) > 6)) {
+                    isHorizontalSwipe = Math.abs(moveX) > Math.abs(moveY);
+                }
+
+                if (isHorizontalSwipe) {
+                    if (e && e.cancelable) e.preventDefault();
+                    dx = moveX;
+                    const activeSlide = slides[current];
+                    if (activeSlide) {
+                        activeSlide.style.transition = 'none';
+                        activeSlide.style.transform = `translateX(${dx * 0.45}px)`;
+                    }
+                }
+            }
+
+            function onDragEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+                const finalDx = dx;
+                const wasHorizontal = isHorizontalSwipe;
+                isHorizontalSwipe = null;
+                dx = 0;
+
+                if (wasHorizontal && finalDx > SWIPE_THRESHOLD) {
                     prevService();
-                } else if (dx < -SWIPE_THRESHOLD) {
+                } else if (wasHorizontal && finalDx < -SWIPE_THRESHOLD) {
                     nextService();
                 } else {
-                    // small move — keep current
+                    update();
+                    resetAuto();
                 }
-                startAuto();
+            }
+
+            // Touch events (reliable on Android Chrome & iOS Safari)
+            wrapper.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                onDragStart(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            wrapper.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                onDragMove(e.touches[0].clientX, e.touches[0].clientY, e);
+            }, { passive: false });
+            wrapper.addEventListener('touchend', onDragEnd, { passive: true });
+            wrapper.addEventListener('touchcancel', onDragEnd, { passive: true });
+
+            // Mouse drag events (desktop only — avoids double-firing with touch)
+            wrapper.addEventListener('pointerdown', (e) => {
+                if (e.pointerType !== 'mouse') return;
+                onDragStart(e.clientX, e.clientY);
             });
-            wrapper.addEventListener('pointercancel', () => { pointerDown = false; startAuto(); });
+            window.addEventListener('pointermove', (e) => {
+                if (e.pointerType !== 'mouse' || !isDragging) return;
+                onDragMove(e.clientX, e.clientY, e);
+            });
+            window.addEventListener('pointerup', (e) => {
+                if (e.pointerType !== 'mouse' || !isDragging) return;
+                onDragEnd();
+            });
+            window.addEventListener('pointercancel', (e) => {
+                if (e.pointerType !== 'mouse' || !isDragging) return;
+                onDragEnd();
+            });
+
+            // Pause when tab is hidden, resume when visible
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stopAuto();
+                else startAuto();
+            });
 
             // keyboard accessibility: left/right arrows
             document.addEventListener('keydown', (e) => {

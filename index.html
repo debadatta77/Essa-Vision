@@ -908,8 +908,14 @@
 
         .reviews-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 1.25rem;
+        }
+
+        @media (max-width: 960px) {
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         .review-card {
@@ -1834,6 +1840,36 @@
                         <span class="review-time">7 months ago</span>
                     </div>
                     <p class="review-text">I had a great experience with ESSA Vision CCTV in Bangali Sahi, Cuttack. Their team was professional, knowledgeable, and helped me choose the right CCTV system for my needs. The installation was completed on time, and the camera quality is excellent with clear video monitoring. Their customer support is also responsive and helpful whenever assistance is needed.</p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-top">
+                        <div class="review-avatar" style="background:#ea580c;">B</div>
+                        <div class="review-meta">
+                            <div class="review-name">Biswanath Sahoo</div>
+                            <div class="review-sub">Google Review</div>
+                        </div>
+                    </div>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span class="review-time">6 months ago</span>
+                    </div>
+                    <p class="review-text">Camera set up price is affordable and on time service. Owner is very friendly, mostly recommend for people.</p>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-top">
+                        <div class="review-avatar" style="background:#78716c;">A</div>
+                        <div class="review-meta">
+                            <div class="review-name">Aiswarya Laxmi</div>
+                            <div class="review-sub">Google Review</div>
+                        </div>
+                    </div>
+                    <div class="review-stars" aria-label="5 out of 5 stars">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <span class="review-time">7 months ago</span>
+                    </div>
+                    <p class="review-text">Best CCTV system in Cuttack location, best price and best service quality. CCTV clarity is so good, I am very happy for the installation, customer service, affordable prices and very good behaviour of shop owner and staff.</p>
                 </article>
             </div>
         </div>
